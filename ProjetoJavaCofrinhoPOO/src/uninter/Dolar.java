@@ -11,7 +11,7 @@ public class Dolar extends Moeda {
     
     @Override
     public String info() {
-        return String.format("Dólar: $  (Taxa: R$ )", valor, TAXA_CONVERSAO);
+        return String.format("Dólar: $%.2f  (Taxa: R$%.2f )", valor, TAXA_CONVERSAO);
     }
     
     // Converte o valor do Dólar para Real

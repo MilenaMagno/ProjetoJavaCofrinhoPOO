@@ -2,40 +2,44 @@ package uninter;
 
 import java.util.ArrayList;
 
-public class Estoque {
+public class Cofrinho {
     // ATRIBUTO PRIVADO: Garante que a lista só pode ser manipulada 
     // pelos métodos desta classe, protegendo o encapsulamento.
-    private ArrayList<Moeda> listaMoeda = new ArrayList<>();
+    private ArrayList<Moeda> listaMoedas = new ArrayList<>();
 
     // MÉTODO PÚBLICO: Permite adicionar uma moeda de forma controlada
     public void adicionar(Moeda c) {
-        listaMoeda.add(c);
+        listaMoedas.add(c);
     }
 
     // MÉTODO PÚBLICO: Permite remover uma moeda de forma controlada
     public boolean remover(Moeda c) {
-        return listaMoeda.remove(c);
+        return listaMoedas.remove(c);
     }
 
     // MÉTODO PÚBLICO: Permite listar o conteúdo da lista (apenas leitura)
-    public void listar() {
-        if (listaMoeda.isEmpty()) {
+    public void listagemMoedas() {
+        if (listaMoedas.isEmpty()) {
             System.out.println("O cofrinho está vazio.");
             return;
         }
+        
         System.out.println("--- Moedas no Cofrinho ---");
-        for (Moeda c : listaMoeda) {
+        for (Moeda c : listaMoedas) {
             System.out.println(c.info()); 
         }
+        
         System.out.println("--------------------------");
+        
     }
 
     // MÉTODO PÚBLICO: Permite calcular o total (apenas leitura)
-    public double calcularTotalConvertido() {
+    public double totalConvertido() {
         double totalEmReal = 0.0;
-        for (Moeda moedas : listaMoeda) {
+        for (Moeda moedas : listaMoedas) {
             totalEmReal += moedas.converterParaReal();
         }
+        
         return totalEmReal;
     }
 }

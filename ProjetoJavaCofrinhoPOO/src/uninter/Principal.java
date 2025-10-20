@@ -9,8 +9,7 @@ public class Principal {
 		Scanner teclado = new Scanner(System.in);
 		int opcao;
 		
-		
-		Estoque estoque = new Estoque();
+		Cofrinho cofrinho = new Cofrinho();
 		// Menu
 		System.out.println("------ Menu Cofrinho ------");
 		System.out.println("1 - Adicionar Moeda");
@@ -18,7 +17,9 @@ public class Principal {
 		System.out.println("3 - Listar Moeda");
 		System.out.println("4 - Total de Moedas (convertido para Real)");
 		System.out.println("0 - Encerrar");
+		System.out.println(" O que voce deseja?");
 		opcao=teclado.nextInt();
+		
 		 // Variáveis
 		int tipoMoeda;
 		double valor,valorDolar,valorEuro,valorReal;
@@ -31,7 +32,7 @@ public class Principal {
 			case 1: // Adicionar Moeda
                 System.out.println("Qual tipo de moeda?");
                 do {
-                    System.out.println("1 - Dólar");
+                    System.out.println("1 - Dolar");
                     System.out.println("2 - Euro");
                     System.out.println("3 - Real");
                     System.out.print("Tipo: ");
@@ -52,7 +53,7 @@ public class Principal {
                 }
                 
                 if (moeda != null) {
-                    estoque.adicionar(moeda);
+                    cofrinho.adicionar(moeda);
                     System.out.println("Moeda adicionada com sucesso!");
                 }
                 break;
@@ -60,7 +61,7 @@ public class Principal {
             case 2: // Remover Moeda
                 System.out.println("Qual tipo de moeda a ser removida?");
                 do {
-                    System.out.println("1 - Dólar");
+                    System.out.println("1 - Dolar");
                     System.out.println("2 - Euro");
                     System.out.println("3 - Real");
                     System.out.print("Tipo: ");
@@ -81,38 +82,35 @@ public class Principal {
                     moeda = new Real(valor); // Real
                 }
 
-                if (moeda != null && estoque.remover(moeda)) {
+                if (moeda != null && cofrinho.remover(moeda)) {
                     System.out.println("Moeda removida com sucesso!");
                 } else {
                     System.out.println("ERRO: Moeda não encontrada no cofrinho ou dados incorretos.");
                 }
                 break;
+                
 			case 3:
-				estoque.listar();
+				cofrinho.listagemMoedas();
 				break;
 				
 			case 4:
-				double total = estoque.calcularTotalConvertido();
+				double total = cofrinho.totalConvertido();
 				System.out.println("Valor total no cofrinho (convertido para Real): R$ " + total);
 				break;
+				
 			default:
-				System.out.println("Opcao inválida!");				
+				System.out.println("Opcao invalida!");				
 			}
 			
 			System.out.println("------ Menu Cofrinho ------");
 			System.out.println("1 - Adicionar Moeda");
 			System.out.println("2 - Remover Moeda");
 			System.out.println("3 - Listar Moeda");
-			System.out.println("4 - Total de Moedas (convertido para Real");
+			System.out.println("4 - Total de Moedas (convertido para Real)");
 			System.out.println("0-Encerrar");
-			opcao=teclado.nextInt();				
-			
+			System.out.println(" O que voce deseja?");
+			opcao=teclado.nextInt();						
 		}
-		
-		
-		
-		
-
-		
+			
 	}
 }
